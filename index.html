@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Q4 Drill 2</title>
+
+<style>
+
+	body {
+    background-color:lightblue ;
+    height: 400px;
+    color:#374F9E;
+   }
+
+	.container{
+	display:flex;
+	justify-content:space-evenly;
+	margin-top:20px;
+	}
+
+	.box{
+	width:600px;
+	padding:15px;
+	border:2px solid;
+	background-color: aliceblue;
+	border-radius:15px;
+	}
+
+	h1 {
+    text-align: center;
+	}
+
+	p {
+    text-align: center;
+	}
+
+</style>
+
+</head>
+<body>
+
+    <h1>~Heat Index Checker~</h1>
+    <p>Input the temperature and humidity, then click the button to calculate:</p>
+
+    <div class="container">
+	<div class="box">
+    
+    <h3>Degree in °C</h3>
+    <input type="number" id="tempInput" placeholder="Enter Temp">
+    
+    <h4>Humidity in %</h4>
+    <input type="number" id="humidInput" placeholder="Enter Humidity">
+
+    <br><br>
+
+    <button onclick="solve()">Check Heat Index</button>
+    <button onclick="clearFields()"">Reset</button>
+
+    <hr>
+
+    <h3 id="result"></h3>
+    <p id="rangeResult"></p>
+
+    <script>
+function solve() {
+
+    var temp = parseInt(document.getElementById('tempInput').value);
+    var humid = parseInt(document.getElementById('humidInput').value);
+    
+
+    var heatForm = temp + (0.33 * humid) - 4;
+    var answer = Math.round(heatForm);
+    var heatResult;
+
+    switch(true) {
+        case (answer <=27):
+            heatResult = "Comfortable";
+            break;
+        case (answer >= 28 && answer <= 32):
+            heatResult = "Warm";
+            break;
+        case (answer >= 33 && answer <= 37):
+            heatResult = "Hot";
+            break;
+        case (answer >= 38 && answer <= 41):
+            heatResult = "Very Hot";
+            break;
+        case (answer >= 42):
+            heatResult = "Extreme Heat";
+            break;
+        default:
+            heatResult = "Invalid Input! TRY AGAIN GIRL...";
+    }
+
+    document.getElementById("result").innerHTML = "Heat Index: " + (answer || 0);
+    document.getElementById("rangeResult").innerHTML = "Status: " + heatResult;
+}
+    </script>
+
+</div>
+</div>
+
+</body>
+</html>
